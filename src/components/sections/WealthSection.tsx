@@ -1,3 +1,4 @@
+import { Home } from 'lucide-react'
 import coinbaseIcon from '/assets/wealth/coinbase.png'
 import vanguardIcon from '/assets/wealth/vanguard.png'
 import wealthfrontIcon from '/assets/wealth/wealthfront.png'
@@ -49,7 +50,7 @@ export function WealthSection() {
 
         <div className="grid w-full grid-cols-1 gap-2 md:grid-cols-12">
           {/* All your money, one screen */}
-          <div className={`flex flex-col gap-4 p-4 md:col-span-7 ${cardStyle}`}>
+          <div className={`flex flex-col gap-4 p-4 md:col-span-6 ${cardStyle}`}>
             <div>
               <h3 className="text-[12px] font-semibold leading-[14.4px] text-[#11263b]">
                 All your money, one screen
@@ -110,7 +111,7 @@ export function WealthSection() {
           </div>
 
           {/* Right column */}
-          <div className="flex flex-col gap-2 md:col-span-5">
+          <div className="flex flex-col gap-2 md:col-span-6">
             {/* Live performance */}
             <div className={`flex flex-col gap-4 p-4 ${cardStyle}`}>
               <div>
@@ -139,12 +140,14 @@ export function WealthSection() {
                       <polyline
                         points={
                           t.positive
-                            ? '0,18 10,15 20,16 30,10 40,8 54,3'
-                            : '0,5 10,9 20,7 30,14 40,16 54,20'
+                            ? '0,17 9,18 18,14 27,15 36,8 45,9 54,3'
+                            : '0,6 9,5 18,9 27,8 36,13 45,17 54,19'
                         }
                         fill="none"
                         stroke={t.positive ? '#00cc4b' : '#f43'}
                         strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                       />
                     </svg>
                     <Pill pct={t.pct} positive={t.positive} />
@@ -196,11 +199,11 @@ export function WealthSection() {
                   </p>
                 </div>
                 <div className="flex flex-1 flex-col items-center justify-center gap-1 rounded-lg border border-[rgba(0,32,77,0.07)] bg-white p-3 text-center shadow-[0_0.18px_0.33px_-0.75px_rgba(0,0,0,0.07),0_1.5px_2.7px_-1.5px_rgba(0,0,0,0.05)]">
-                  <span className="flex size-6 items-center justify-center rounded-full bg-[#1c6cff] text-[10px] text-white">
-                    🏠
+                  <span className="flex size-6 items-center justify-center rounded-full bg-[#1c6cff] text-white">
+                    <Home className="size-3" strokeWidth={2.5} />
                   </span>
                   <p className="text-[7.5px] text-[#11263b]">Start by entering a Zillow URL</p>
-                  <p className="text-[6.5px] text-[#7f8ba4]">zillow.com/123-main-street</p>
+                  <p className="text-[6.5px] text-[#7f8ba4]">zillow.com/123-main-street-brooklyn</p>
                 </div>
               </div>
             </div>

@@ -33,7 +33,9 @@ const cashFlowRows = [
 const subscriptions = [
   { date: 'Dec 1', emoji: '🎬', label: 'Streaming Service', amount: '$19.99' },
   { date: 'Dec 1', emoji: '💪', label: 'Gym Membership', amount: '$79.99' },
-  { date: 'Dec 2', emoji: '🛍️', label: 'Food Delivery', amount: '$34.50' },
+  { date: 'Dec 2', emoji: '🍔', label: 'Food Delivery', amount: '$24.99' },
+  { date: 'Dec 5', emoji: '💳', label: 'Card Annual Fee', amount: '$89.99' },
+  { date: 'Dec 1', emoji: '🎬', label: 'Streaming Service', amount: '$19.99' },
 ]
 
 export function SpendingFeatures() {
@@ -45,7 +47,7 @@ export function SpendingFeatures() {
 
       <div className="grid w-full max-w-[600px] grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-12">
         {/* Card 1: Know where your money goes */}
-        <div className={`flex flex-col gap-4 p-4 md:col-span-7 md:flex-row ${cardBg}`}>
+        <div className={`flex flex-col gap-4 p-4 md:col-span-6 md:flex-row ${cardBg}`}>
           <div className="flex flex-col gap-3 md:w-[114px] md:shrink-0">
             <h3 className="text-[12px] font-semibold leading-[14.4px] text-white/90">
               Know where your money goes
@@ -82,7 +84,7 @@ export function SpendingFeatures() {
         </div>
 
         {/* Card 2: Follow the line */}
-        <div className={`flex flex-col gap-4 p-4 md:col-span-5 ${cardBg}`}>
+        <div className={`flex flex-col gap-4 p-4 md:col-span-6 ${cardBg}`}>
           <h3 className="text-[12px] font-semibold leading-[14.4px] text-white/90">
             Follow the line
           </h3>
@@ -107,7 +109,7 @@ export function SpendingFeatures() {
         </div>
 
         {/* Card 3: Rollovers */}
-        <div className={`flex flex-col gap-4 p-4 md:col-span-7 md:flex-row ${cardBg}`}>
+        <div className={`flex flex-col gap-4 p-4 md:col-span-6 md:flex-row ${cardBg}`}>
           <div className="flex flex-col gap-3 md:w-[114px] md:shrink-0">
             <h3 className="text-[12px] font-semibold leading-[14.4px] text-white/90">Rollovers</h3>
             <p className="text-[8px] leading-[11.2px] text-[#597caa]">

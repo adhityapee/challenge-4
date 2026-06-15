@@ -26,14 +26,80 @@ const resourceLinks = [
 ]
 const socialLinks = ['Instagram', 'Twitter', 'Email']
 
-const pills = [
-  { label: 'Baby', icon: iconBaby, bg: '#f3a', rotate: '-rotate-[27deg]' },
-  { label: 'Date night', icon: iconDateNight, bg: '#9019e6', rotate: '' },
-  { label: 'Hiking', icon: iconHiking, bg: '#59cc33', rotate: 'rotate-[22.5deg]' },
-  { label: 'Home', icon: iconHome, bg: '#f27f0c', rotate: 'rotate-[50deg]' },
-  { label: 'wedding', icon: iconWedding, bg: '#f83', rotate: '' },
-  { label: 'Dancing', icon: iconDancing, bg: '#5c6f8a', rotate: '-rotate-[28deg]' },
-  { label: 'Groceries', icon: iconGroceries, bg: '#e83030', rotate: '' },
+type Pill = {
+  label: string
+  icon: string
+  bg: string
+  rotate: string
+  width: string
+  top: string
+  left: string
+}
+
+const pills: Pill[] = [
+  {
+    label: 'Baby',
+    icon: iconBaby,
+    bg: '#f3a',
+    rotate: '-rotate-[27deg]',
+    width: 'w-[95.5px]',
+    top: 'top-[18.5px]',
+    left: 'left-[-6.3px]',
+  },
+  {
+    label: 'Date night',
+    icon: iconDateNight,
+    bg: '#9019e6',
+    rotate: '',
+    width: 'w-[142.8px]',
+    top: 'top-[50.5px]',
+    left: 'left-[304px]',
+  },
+  {
+    label: 'Hiking',
+    icon: iconHiking,
+    bg: '#59cc33',
+    rotate: 'rotate-[22.5deg]',
+    width: 'w-[108.5px]',
+    top: 'top-[18.26px]',
+    left: 'left-[482.95px]',
+  },
+  {
+    label: 'Home',
+    icon: iconHome,
+    bg: '#f27f0c',
+    rotate: 'rotate-[50deg]',
+    width: 'w-[102px]',
+    top: 'top-[-5.4px]',
+    left: 'left-[410.9px]',
+  },
+  {
+    label: 'wedding',
+    icon: iconWedding,
+    bg: '#f83',
+    rotate: '',
+    width: 'w-[127.84px]',
+    top: 'top-[50.5px]',
+    left: 'left-[592.5px]',
+  },
+  {
+    label: 'Dancing',
+    icon: iconDancing,
+    bg: '#5c6f8a',
+    rotate: '-rotate-[28deg]',
+    width: 'w-[125px]',
+    top: 'top-[2.5px]',
+    left: 'left-[213.98px]',
+  },
+  {
+    label: 'Groceries',
+    icon: iconGroceries,
+    bg: '#e83030',
+    rotate: '',
+    width: 'w-[140px]',
+    top: 'top-[50.5px]',
+    left: 'left-[81px]',
+  },
 ]
 
 function FooterColumn({ title, links }: { title: string; links: string[] }) {
@@ -53,24 +119,27 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-[rgba(51,136,255,0.16)] bg-[#010d1e] pb-10 pt-10">
       {/* Floating pills bleeding from the section above */}
-      <div className="pointer-events-none absolute inset-x-0 -top-10 hidden h-32 select-none md:block">
-        <div className="relative mx-auto h-full max-w-[600px]">
-          {pills.map((pill, i) => (
+      <div className="pointer-events-none absolute inset-x-0 -top-12 hidden h-28 select-none md:block">
+        <div className="relative mx-auto h-full max-w-[720px]">
+          {pills.map((pill) => (
             <div
               key={pill.label}
-              className={`absolute flex items-center gap-1.5 rounded-full border border-white/24 px-4 py-2 shadow-[inset_0_12px_32px_-6px_rgba(255,255,255,0.16),inset_0_-12px_20px_-6px_rgba(0,0,0,0.16)] ${pill.rotate}`}
-              style={{
-                backgroundColor: pill.bg,
-                left: `${(i * 90) % 560}px`,
-                top: i % 2 === 0 ? '0px' : '40px',
-              }}
+              className={`absolute flex h-10 items-center justify-center ${pill.top} ${pill.left} ${pill.width}`}
             >
-              <img src={pill.icon} alt="" className="size-6 object-contain" />
-              <span
-                className="bg-gradient-to-b from-white/90 to-white/70 bg-clip-text text-[14px] uppercase tracking-[0.56px] text-transparent"
-              >
-                {pill.label}
-              </span>
+              <div className={`flex-none ${pill.rotate}`}>
+                <div
+                  className={`relative flex h-10 items-center justify-center gap-1.5 overflow-hidden rounded-[20px] py-2 pl-3 pr-4 shadow-[inset_0_12px_32px_-6px_rgba(255,255,255,0.16),inset_0_-12px_20px_-6px_rgba(0,0,0,0.16)] ${pill.width}`}
+                  style={{ backgroundColor: pill.bg }}
+                >
+                  <span className="block size-6 shrink-0 overflow-hidden">
+                    <img src={pill.icon} alt="" className="size-full object-contain" />
+                  </span>
+                  <span className="whitespace-nowrap bg-gradient-to-b from-white/90 to-white/70 bg-clip-text text-[14px] font-semibold uppercase tracking-[0.56px] text-transparent">
+                    {pill.label}
+                  </span>
+                  <span className="absolute inset-0 rounded-[20px] border border-white/24" />
+                </div>
+              </div>
             </div>
           ))}
         </div>
